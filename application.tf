@@ -1,0 +1,51 @@
+#Generate App Service (Container)
+
+resource "azurerm_container_group" "adritest" {
+  name                = "adritest-continst"
+  location            = azurerm_resource_group.adritest.location
+  resource_group_name = azurerm_resource_group.adritest.name
+  ip_address_type     = "Public"
+  dns_name_label      = "aci-label"
+  os_type             = "Linux"
+
+  container {
+    name   = "hello-world"
+    image  = "mcr.microsoft.com/azuredocs/aci-helloworld:latest"
+    cpu    = "0.5"
+    memory = "1.5"
+
+    ports {
+      port     = 443
+      protocol = "TCP"
+    }
+  }
+
+  tags = {
+    environment = "Test"
+  }
+}
+
+#Apply VNET Integration (SWIFT)
+
+resource "azurerm_app_service_plan" "adritest" {
+  name                = "example-app-service-plan"
+  location            = azurerm_resource_group.adritest.location
+  resource_group_name = azurerm_resource_group.adritest.name
+
+  sku {
+    tier = "Standard"
+    size = "S1"
+  }
+}
+
+resource "azurerm_app_service" "adritest" {
+  name                = "adritest-app-service"
+  location            = azurerm_resource_group.adritest.location
+  resource_group_name = azurerm_resource_group.adritest.name
+  app_service_plan_id = azurerm_app_service_plan.adritest.id
+}
+
+resource "azurerm_app_service_virtual_network_swift_connection" "adritest" {
+  app_service_id = azurerm_app_service.adritest.id
+  subnet_id      = azurerm_subnet.adritest.id
+}
