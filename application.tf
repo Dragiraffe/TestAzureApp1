@@ -23,12 +23,18 @@ resource "azurerm_container_group" "adritest" {
   tags = {
     environment = "Test"
   }
+
+  timeouts {
+    create = "2h"
+    delete = "2h"
+  }
 }
+
 
 #Apply VNET Integration (SWIFT)
 
 resource "azurerm_app_service_plan" "adritest" {
-  name                = "example-app-service-plan"
+  name                = "adritest-app-service-plan"
   location            = azurerm_resource_group.adritest.location
   resource_group_name = azurerm_resource_group.adritest.name
 
