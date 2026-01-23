@@ -19,7 +19,6 @@ terraform {
 
 provider "azurerm" {
   features {}
-  subscription_id = "22f870d2-b51c-4131-99fd-4c9a31634b30"
 }
 
 #Note: Added subscriptionID to avoid any previous issues observed with the environment setup
