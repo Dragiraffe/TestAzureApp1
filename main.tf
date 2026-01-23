@@ -7,6 +7,10 @@
 resource "azurerm_resource_group" "adritest" {
   name     = "AdriTestAzureApp"
   location = "westus2"
+  timeouts {
+    create = "2h"
+    delete = "2h"
+  }
 }
 
 #Generate VNET and subnet - network
