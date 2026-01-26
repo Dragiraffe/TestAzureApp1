@@ -3,6 +3,15 @@ variable "logging_categories" {
   default = null
 }
 
+variable "diag_loganalytics_diag_logs" {
+  type    = list(string)
+  default = []
+}
+
+variable "diag_loganalytics_metrics" {
+  type    = list(string)
+  default = []
+}
 
 /*variable "enabled_log" {
   type = list(string)

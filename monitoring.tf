@@ -30,7 +30,7 @@ resource "azurerm_log_analytics_solution" "adritest" {
 
 # Diag settings
 
-data "azurerm_monitor_diagnostic_categories" "adritest" {
+data "azurerm_monitor_diagnostic_categories" "categories" {
   resource_id = azurerm_app_service.adritest.id
 }
 resource "azurerm_monitor_diagnostic_setting" "adritest" {
@@ -39,6 +39,20 @@ resource "azurerm_monitor_diagnostic_setting" "adritest" {
   log_analytics_workspace_id = azurerm_log_analytics_workspace.adritest.id
 
   dynamic "enabled_log" {
+    for_each = contains(var.diag_loganalytics_diag_logs, "AllLogs") ? data.azurerm_monitor_diagnostic_categories.categories.log_category_types : var.diag_loganalytics_diag_logs
+    content {
+      category = enabled_log.value
+    }
+  }
+
+  dynamic "enabled_metric" {
+    for_each = contains(var.diag_loganalytics_metrics, "AllMetrics") ? data.azurerm_monitor_diagnostic_categories.categories.metrics : var.diag_loganalytics_metrics
+    content {
+      category = enabled_metric.value
+    }
+  }
+
+  /*  dynamic "enabled_log" {
     for_each = var.logging_categories != null ? var.logging_categories : [
       "AppServiceHTTPLogs",
       "AppServiceConsoleLogs",
@@ -55,7 +69,7 @@ resource "azurerm_monitor_diagnostic_setting" "adritest" {
     content {
       category = enabled_metric.value
     }
-  }
+  }*/
 }
 
 
