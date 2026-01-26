@@ -30,13 +30,14 @@ resource "azurerm_log_analytics_solution" "adritest" {
 
 # Diag settings
 
-/*data "azurerm_monitor_diagnostic_categories" "adritest" {
-  resource_id = data.azurerm_app_service.adritest.id
-}*/
+data "azurerm_monitor_diagnostic_categories" "adritest" {
+  resource_id = azurerm_app_service.adritest.id
+}
 resource "azurerm_monitor_diagnostic_setting" "adritest" {
   name                       = "adritest-diag"
   target_resource_id         = azurerm_app_service.adritest.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.adritest.id
+
   dynamic "enabled_log" {
     for_each = var.logging_categories != null ? var.logging_categories : [
       "AppServiceHTTPLogs",
