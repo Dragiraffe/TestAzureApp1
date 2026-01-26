@@ -18,6 +18,12 @@ resource "azurerm_container_group" "adritest" {
       port     = 8080
       protocol = "TCP"
     }
+
+  }
+
+  exposed_port {
+    port     = 8080
+    protocol = "TCP"
   }
 
   tags = {
