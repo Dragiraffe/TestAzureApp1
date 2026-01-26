@@ -1,4 +1,4 @@
-#Setup Diag logging in Log Analytics
+#Setup Diag logging in Log Analytics - env/infra
 resource "random_id" "workspace" {
   keepers = {
     # Generate a new id each time we switch to a new resource group
@@ -27,3 +27,35 @@ resource "azurerm_log_analytics_solution" "adritest" {
     product   = "OMSGallery/ContainerInsights"
   }
 }
+
+# Diag settings
+
+data "azurerm_monitor_diagnostic_categories" "adritest" {
+  resource_id = data.azurerm_app_service.adritest.id
+}
+resource "azurerm_monitor_diagnostic_setting" "adritest" {
+  name = "adritest-diag"
+  target_resource_id = azurerm_app_service.adritest.id
+
+  dynamic "enabled_log" {
+    for_each = [
+      "AppServiceHTTPLogs",
+      "AppServiceConsoleLogs",
+      "AppServiceAppLogs"
+    ]
+
+    content {
+      category = var.enabled_log.value
+    }
+  }
+
+  dynamic "enabled_metric" {
+    for_each = ["All Metrics"]
+
+    content {
+      category = var.enabled_metric.value
+    }
+  }
+}
+
+
