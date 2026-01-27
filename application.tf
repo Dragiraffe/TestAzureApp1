@@ -16,8 +16,8 @@ resource "azurerm_linux_web_app" "adritest" {
   https_only = true
   site_config {
     application_stack {
-      docker_image_name   = "testcontainers/helloworld:latest"
-      docker_registry_url = "https://hub.docker.com/"
+      docker_image_name   = "helloworld:latest"
+      docker_registry_url = "https://hub.docker.com/r/testcontainers"
     }
 
     always_on = true
@@ -27,10 +27,10 @@ resource "azurerm_linux_web_app" "adritest" {
   app_settings = {
     WEBSITES_PORT = "8080"
   }
-  
+
   logs {
     application_logs {
-      file_system_level = "Verbose"  
+      file_system_level = "Verbose"
     }
   }
 
