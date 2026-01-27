@@ -16,7 +16,7 @@ resource "azurerm_linux_web_app" "adritest" {
   https_only = true
   site_config {
     application_stack {
-      docker_image_name = "testcontainers/helloworld:latest"
+      docker_image_name   = "testcontainers/helloworld:latest"
       docker_registry_url = "http://hub.docker.com"
     }
 
