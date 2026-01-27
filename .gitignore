@@ -1,6 +1,9 @@
 #Private bash scripts
 env_setup.sh
 
+#Old files - rewritten
+application_old
+
 # Local .terraform directories
 **/.terraform/*
 .terraform/*

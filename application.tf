@@ -1,41 +1,40 @@
-#Generate App Service (Container)
-
-resource "azurerm_container_group" "adritest" {
-  name                = "adritest-continst"
-  location            = azurerm_resource_group.adritest.location
+#Generate App Service  - Linux Web App
+resource "azurerm_service_plan" "adritest" {
+  name                = "adritest-service-plan"
   resource_group_name = azurerm_resource_group.adritest.name
-  ip_address_type     = "Public"
-  /*dns_name_label      = "aci-label"*/
-  os_type = "Linux"
-
-  container {
-    name   = "hello-world"
-    image  = "testcontainers/helloworld:latest"
-    cpu    = 0.5
-    memory = 1.5
-
-    ports {
-      port     = 8080
-      protocol = "TCP"
-    }
-
-  }
-
-  exposed_port {
-    port     = 8080
-    protocol = "TCP"
-  }
-
-  tags = {
-    environment = "Test"
-  }
-
-  timeouts {
-    create = "2h"
-    delete = "2h"
-  }
+  location            = azurerm_resource_group.adritest.location
+  os_type             = "Linux"
+  sku_name            = "P1v2"
 }
 
+resource "azurerm_linux_web_app" "adritest" {
+  name                = "adritest-web-app"
+  resource_group_name = azurerm_resource_group.adritest.name
+  location            = azurerm_service_plan.adritest.location
+  service_plan_id     = azurerm_service_plan.adritest.id
+
+  https_only = true
+  site_config {
+    application_stack {
+      docker_image_name   = "testcontainers/helloworld:latest"
+      docker_registry_url = "https://hub.docker.com/"
+    }
+
+    always_on = true
+
+  }
+
+  app_settings = {
+    WEBSITES_PORT = "8080"
+  }
+  
+  logs {
+    application_logs {
+      file_system_level = "Verbose"  
+    }
+  }
+
+}
 
 #Apply VNET Integration (SWIFT)
 
