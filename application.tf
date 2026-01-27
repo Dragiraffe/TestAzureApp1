@@ -17,7 +17,7 @@ resource "azurerm_linux_web_app" "adritest" {
   site_config {
     application_stack {
       docker_image_name = "testcontainers/helloworld:latest"
-      #docker_registry_url = "docker.io"
+      docker_registry_url = "http://hub.docker.com"
     }
 
     always_on = true
