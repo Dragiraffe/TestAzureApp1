@@ -1,3 +1,6 @@
+#Private bash scripts
+env_setup.sh
+
 # Local .terraform directories
 **/.terraform/*
 .terraform/*
